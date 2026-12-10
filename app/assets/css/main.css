@@ -1,0 +1,286 @@
+@import "tailwindcss";
+
+/*
+ * COdesign design system (app/assets/Foundations.png), used for the kit builder's own interface.
+ * Client brand colors and fonts appear only inside content (swatches, tiles, logos, the brand site), never in the chrome.
+ *
+ * - Palette: monochrome primitives plus one status color. Use the theme tokens below, not the primitives.
+ * - Themes: light is the default; put .theme-dark on any section to switch it (hero, header, preview stage).
+ * - Type: display roles in PP Object Sans, text roles in Haas Grot. One weight each; hierarchy comes from size.
+ * - Radius: none, pill or circle. No soft corners, no shadows, no gradients.
+ * - Spacing: 8px base. Grid margins: 20px mobile, 8% tablet, 12% desktop.
+ */
+
+@font-face { font-family: "PP Object Sans"; src: url("../fonts/PPObjectSans-Regular.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Haas Grot Disp"; src: url("../fonts/haasgrotdisp-55roman.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: swap; }
+
+@theme {
+  --font-sans: "Haas Grot Disp", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: "PP Object Sans", "Haas Grot Disp", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  /* Primitives */
+  --color-night: #06080f;
+  --color-black: #000000;
+  --color-line-dark: #2f2f2f;
+  --color-grey: #9a9a9a;
+  --color-line-light: #a8a8a8;
+  --color-mist: #e9e9e9;
+  --color-beige: #f1eeeb;
+  --color-white: #ffffff;
+  --color-error: #971c1c;
+
+  /* Theme tokens (light). The names are the ones the templates use:
+     ink = bg/default · panel = raised surface · line = hairline · line-2 = border/default
+     mute = text/secondary · fg = body text · hi = text/primary, border/strong and accent/guest */
+  --color-ink: #ffffff;
+  --color-panel: #f1eeeb;
+  /* Contrast-checked against white and beige: hairlines are decorative, control borders >= 3:1, text >= 4.5:1.
+     The sheet's Grey (#9A9A9A) is 2.8:1 on white, so secondary text is a darker step of the same grey. */
+  --color-line: #dedede;
+  --color-line-2: #8c8c8c;
+  --color-mute: #666666;
+  --color-faint: #8c8c8c;
+  --color-fg: #06080f;
+  --color-hi: #06080f;
+  --color-gold: #06080f;
+  --color-ok: #06080f;
+  --color-warn: #2f2f2f;
+  --color-info: #2f2f2f;
+  --color-bad: #971c1c;
+  /* Error as text: the status red on light; a lighter red inside .theme-dark, where #971C1C is unreadable. */
+  --color-bad-fg: #971c1c;
+
+  /* Brand site chrome (unchanged; the client's colors and fonts carry the content) */
+  --color-paper: #f3f2ee;
+  --color-carbon: #121212;
+  --color-ash: #6e6d68;
+  --color-rule: #d9d7cf;
+
+  /* Fluid type: mobile 390 to desktop 1440, then desktop to wide 2560 */
+  --text-display-xl: clamp(64px, calc(64px + 121 * (100vw - 390px) / 1050), 185px);
+  --text-display-xl-wide: clamp(185px, calc(185px + 129 * (100vw - 1440px) / 1120), 314px);
+  --text-display-l: clamp(64px, calc(64px + 96 * (100vw - 390px) / 1050), 160px);
+  --text-display-l-wide: clamp(160px, calc(160px + 100 * (100vw - 1440px) / 1120), 260px);
+  --text-display-m: clamp(36px, calc(36px + 52 * (100vw - 390px) / 1050), 88px);
+  --text-display-m-wide: clamp(88px, calc(88px + 52 * (100vw - 1440px) / 1120), 140px);
+  --text-heading: clamp(28px, calc(28px + 36 * (100vw - 390px) / 1050), 64px);
+  --text-heading-wide: clamp(64px, calc(64px + 40 * (100vw - 1440px) / 1120), 104px);
+  --text-title: clamp(24px, calc(24px + 11 * (100vw - 390px) / 1050), 35px);
+  --text-title-wide: clamp(35px, calc(35px + 13 * (100vw - 1440px) / 1120), 48px);
+  --text-subtitle: clamp(20px, calc(20px + 6 * (100vw - 390px) / 1050), 26px);
+  --text-subtitle-wide: clamp(26px, calc(26px + 7 * (100vw - 1440px) / 1120), 33px);
+  --text-body: clamp(16px, calc(16px + 2 * (100vw - 390px) / 1050), 18px);
+  --text-body-wide: clamp(18px, calc(18px + 4 * (100vw - 1440px) / 1120), 22px);
+  --text-small: clamp(14px, calc(14px + 2 * (100vw - 390px) / 1050), 16px);
+  --text-small-wide: clamp(16px, calc(16px + 2 * (100vw - 1440px) / 1120), 18px);
+  --text-caption: clamp(12px, calc(12px + 1 * (100vw - 390px) / 1050), 13px);
+  --text-caption-wide: clamp(13px, calc(13px + 2 * (100vw - 1440px) / 1120), 15px);
+}
+
+/* Dark theme: bg/default Night, text/primary white, border/default Line dark, accent/guest white. */
+.theme-dark {
+  --color-ink: #06080f;
+  --color-panel: #000000;
+  --color-line: #2f2f2f;
+  --color-line-2: #6b6b6b;
+  --color-mute: #9a9a9a;
+  --color-faint: #6b6b6b;
+  --color-fg: #f1eeeb;
+  --color-hi: #ffffff;
+  --color-gold: #ffffff;
+  --color-ok: #ffffff;
+  --color-warn: #e9e9e9;
+  --color-info: #e9e9e9;
+  --color-bad-fg: #f4a29b;
+  color: var(--color-fg);
+  background-color: var(--color-ink);
+  color-scheme: dark;
+}
+
+@layer base {
+  html { color-scheme: light; }
+  /* Tool chrome only: one weight and no italic per family, so never fake a bolder or slanted cut.
+     The brand site keeps synthesis, since a client's font may ship without an italic file. */
+  html:not(.site-theme) body:not(.site-light) { font-synthesis: none; }
+  /* Haas Grot Display is spaced for large sizes; open it slightly for UI text. Type roles set their own. */
+  body { @apply bg-ink font-sans text-fg antialiased; }
+  body:not(.site-light) { letter-spacing: 0.012em; }
+  ::selection { background: var(--color-hi); color: var(--color-ink); }
+  select option { background: var(--color-ink); color: var(--color-fg); }
+  :focus-visible { outline: 1px solid var(--color-hi); outline-offset: 2px; }
+}
+
+@layer components {
+  /* Type roles */
+  .type-display-xl { font-family: var(--font-display); font-size: var(--text-display-xl); line-height: 0.95; letter-spacing: -0.035em; }
+  .type-display-l { font-family: var(--font-display); font-size: var(--text-display-l); line-height: 0.95; letter-spacing: -0.035em; }
+  .type-display-m { font-family: var(--font-display); font-size: var(--text-display-m); line-height: 0.95; letter-spacing: -0.035em; }
+  .type-heading { font-family: var(--font-display); font-size: var(--text-heading); line-height: 0.95; letter-spacing: -0.02em; }
+  .type-title { font-family: var(--font-sans); font-size: var(--text-title); line-height: 1.25; letter-spacing: -0.01em; }
+  .type-subtitle { font-family: var(--font-sans); font-size: var(--text-subtitle); line-height: 1.25; letter-spacing: -0.01em; }
+  .type-body { font-family: var(--font-sans); font-size: var(--text-body); line-height: 1.4; letter-spacing: 0; }
+  .type-small { font-family: var(--font-sans); font-size: var(--text-small); line-height: 1.4; letter-spacing: 0; }
+  .type-caption { font-family: var(--font-sans); font-size: var(--text-caption); line-height: 1.25; letter-spacing: 0; }
+  @media (min-width: 1440px) {
+    .type-display-xl { font-size: var(--text-display-xl-wide); }
+    .type-display-l { font-size: var(--text-display-l-wide); }
+    .type-display-m { font-size: var(--text-display-m-wide); }
+    .type-heading { font-size: var(--text-heading-wide); }
+    .type-title { font-size: var(--text-title-wide); }
+    .type-subtitle { font-size: var(--text-subtitle-wide); }
+    .type-body { font-size: var(--text-body-wide); }
+    .type-small { font-size: var(--text-small-wide); }
+    .type-caption { font-size: var(--text-caption-wide); }
+  }
+
+  /* Page frame: grid margins from the Foundations sheet */
+  .frame { @apply mx-auto w-full px-5 md:px-[8%] xl:px-[12%]; }
+
+  .app-bg { @apply min-h-screen bg-ink text-fg; }
+  /* Display headings: PP Object Sans. A second tone (em) is text/secondary, never italic. */
+  .display { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.02em; line-height: 1; @apply text-hi; }
+  .display em { font-style: normal; @apply text-mute; }
+  /* Label above a heading: the Caption role */
+  .eyebrow { @apply text-[13px] uppercase tracking-[0.04em] text-mute; }
+  .lbl { @apply text-[12px] uppercase tracking-[0.04em] text-mute; }
+
+  /* Surfaces: square, flat. card = bordered; card-soft = beige fill. */
+  .card { @apply border border-line-2 bg-ink; }
+  .card-soft { @apply border border-line bg-ink; }
+  .section { @apply border-t border-line py-6; }
+
+  /* Buttons: pills. Primary is filled with accent/guest; the rest are outlined. */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-hi bg-hi px-6 py-3 text-[15px] text-ink transition-colors duration-200;
+    @apply hover:bg-transparent hover:text-hi disabled:cursor-not-allowed disabled:border-line-2 disabled:bg-line disabled:text-mute;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-line-2 px-5 py-2.5 text-[15px] text-fg transition-colors;
+    @apply hover:border-hi hover:text-hi disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-full border border-line-2 px-4 py-2 text-sm text-fg transition-colors;
+    @apply hover:border-hi hover:text-hi disabled:cursor-not-allowed disabled:opacity-35;
+  }
+  .btn-solid {
+    @apply inline-flex items-center gap-2 rounded-full border border-hi bg-hi px-4 py-2 text-sm text-ink transition-colors;
+    @apply hover:bg-transparent hover:text-hi disabled:cursor-not-allowed disabled:opacity-35;
+  }
+  .btn-pill {
+    @apply rounded-full border border-hi px-9 py-4 text-xs uppercase tracking-[0.04em] text-hi transition-colors;
+    @apply hover:bg-hi hover:text-ink disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-hi;
+  }
+  /* Chip: outlined pill; aria-pressed="true" fills it */
+  .chip {
+    @apply rounded-full border border-line-2 px-3.5 py-1.5 text-sm text-fg transition-colors;
+    @apply hover:border-hi hover:text-hi disabled:cursor-not-allowed disabled:opacity-30;
+  }
+  .chip[aria-pressed="true"] { @apply border-hi bg-hi text-ink; }
+
+  /* Inputs: pill for one line (.input), square for fields and text areas (.field) */
+  .input {
+    @apply min-w-0 rounded-full border border-line-2 bg-ink px-5 py-3 text-sm text-hi outline-none transition-colors;
+    @apply placeholder:text-faint focus:border-hi;
+  }
+  .field {
+    @apply w-full rounded-none border border-line-2 bg-ink px-3.5 py-2.5 text-sm text-hi outline-none transition-colors;
+    @apply placeholder:text-faint focus:border-hi disabled:opacity-50;
+  }
+
+  /* Status tags */
+  .tag-bad, .tag-warn, .tag-ok { @apply inline-block rounded-full px-2 py-0.5 text-[11px] uppercase tracking-[0.04em]; }
+  .tag-bad { @apply bg-bad text-white; }
+  .tag-warn { @apply bg-ink text-hi ring-1 ring-hi; }
+  .tag-ok { @apply bg-hi text-ink; }
+
+  .notice-bad { @apply border-l-2 border-bad bg-bad/5 px-4 py-3 text-sm text-bad; }
+
+  /* Rendered markdown */
+  .prose-kit { @apply max-w-3xl text-[15px] leading-relaxed text-fg; }
+  .prose-kit h1 { @apply mb-4 mt-2 font-display text-3xl tracking-tight text-hi; }
+  .prose-kit h2 { @apply mb-2 mt-10 border-t border-line pt-6 text-xl text-hi; }
+  .prose-kit h3 { @apply mb-2 mt-6 text-xs uppercase tracking-[0.04em] text-mute; }
+  .prose-kit p { @apply my-3; }
+  .prose-kit ul { @apply my-3 list-disc pl-5 marker:text-line-2; }
+  .prose-kit ol { @apply my-3 list-decimal pl-5 marker:text-mute; }
+  .prose-kit li { @apply my-1; }
+  .prose-kit a { @apply underline decoration-line-2 underline-offset-4 hover:decoration-fg; }
+  .prose-kit strong { @apply text-hi; }
+  .prose-kit code { @apply bg-panel px-1.5 py-0.5 font-mono text-[13px] text-hi; }
+  .prose-kit table { @apply my-4 w-full text-sm; }
+  .prose-kit th { @apply border-b border-hi px-2 py-2 text-left text-[12px] uppercase tracking-[0.04em] text-mute; }
+  .prose-kit td { @apply border-b border-line px-2 py-2 align-top; }
+  .prose-kit input[type="checkbox"] { @apply mr-2 accent-fg; }
+}
+
+/* ---------- Brand site ----------
+ * Sections carry data-theme; the page sets --bg/--fg on <html> for the section in the middle of the
+ * viewport. The two are registered colors so the whole page cross-fades between light and dark. */
+@property --bg { syntax: "<color>"; inherits: true; initial-value: #f3f2ee; }
+@property --fg { syntax: "<color>"; inherits: true; initial-value: #121212; }
+html.site-theme {
+  --mute: color-mix(in oklab, var(--fg) 56%, var(--bg));
+  --rule: color-mix(in oklab, var(--fg) 15%, var(--bg));
+  --card: color-mix(in oklab, var(--fg) 5%, var(--bg));
+  --card-2: color-mix(in oklab, var(--fg) 9%, var(--bg));
+  transition: --bg .7s cubic-bezier(.4,0,.2,1), --fg .7s cubic-bezier(.4,0,.2,1);
+}
+body.site-light { background: var(--bg); color: var(--fg); }
+body.site-light ::selection { background: var(--fg); color: var(--bg); }
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+
+/* Scroll reveal: hidden only once JS is running, so the page still reads without it. */
+html.js-reveal .rv { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform 1.1s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); }
+html.js-reveal .rv.in { opacity: 1; transform: none; }
+/* Padding keeps italic overhangs and descenders inside the clipping box. */
+.rt-w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .12em .2em; margin: 0 -.12em -.2em; }
+.rt-i { display: inline-block; }
+html.js-reveal .rt .rt-i { transform: translateY(105%); transition: transform 1s cubic-bezier(.2,.75,.15,1); transition-delay: calc(var(--i) * 55ms + var(--d, 0ms)); }
+html.js-reveal .rt.in .rt-i { transform: none; }
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee-track { animation: marquee var(--dur, 40s) linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.site-theme { transition: none; }
+  html.js-reveal .rv, html.js-reveal .rt .rt-i { opacity: 1; transform: none; transition: none; }
+  .marquee-track { animation: none; }
+}
+
+@layer components {
+  .s-lbl { @apply font-mono text-[11px] uppercase tracking-[0.1em]; color: var(--mute); }
+  .s-link { @apply relative after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 hover:after:scale-x-100; }
+
+  .prose-site { @apply max-w-2xl text-[17px] leading-[1.7]; color: color-mix(in oklab, var(--fg) 85%, var(--bg)); }
+  .prose-site > h1:first-child { display: none; }
+  .prose-site h1 { @apply mb-6 mt-2 text-4xl font-medium tracking-tight; color: var(--fg); }
+  .prose-site h2 { @apply mb-4 mt-16 border-t pt-8 text-2xl font-medium tracking-tight first:mt-0 first:border-0 first:pt-0; color: var(--fg); border-color: var(--rule); }
+  .prose-site h3 { @apply mb-3 mt-10 font-mono text-[11px] font-normal uppercase tracking-[0.1em]; color: var(--mute); }
+  .prose-site p { @apply my-4; }
+  .prose-site ul { @apply my-4 list-none pl-0; }
+  .prose-site ul > li { @apply relative border-b py-2.5 pl-6 before:absolute before:left-0 before:top-2.5 before:content-['—']; border-color: var(--rule); }
+  .prose-site ul > li::before { color: var(--mute); }
+  .prose-site ol { @apply my-4 list-decimal pl-5 marker:font-mono marker:text-xs; }
+  .prose-site li { @apply my-0; }
+  .prose-site a { @apply underline underline-offset-4; text-decoration-color: var(--rule); }
+  .prose-site strong { @apply font-medium; color: var(--fg); }
+  .prose-site code { @apply rounded px-1.5 py-0.5 font-mono text-[14px]; background: var(--card-2); color: var(--fg); }
+  .prose-site table { @apply my-6 block w-full overflow-x-auto text-[15px]; }
+  .prose-site th { @apply border-b px-2 py-2 text-left font-mono text-[11px] font-normal uppercase tracking-[0.08em]; border-color: var(--fg); color: var(--mute); }
+  .prose-site td { @apply border-b px-2 py-3 align-top; border-color: var(--rule); }
+  .prose-site input[type="checkbox"] { @apply mr-2; accent-color: var(--fg); }
+}
+
+.page-fade-enter-active, .page-fade-leave-active { transition: opacity .35s ease, transform .45s cubic-bezier(.2,.7,.2,1); }
+.page-fade-enter-from { opacity: 0; transform: translateY(16px); }
+.page-fade-leave-to { opacity: 0; transform: translateY(-8px); }
+@media (prefers-reduced-motion: reduce) {
+  .page-fade-enter-active, .page-fade-leave-active { transition: none; }
+}

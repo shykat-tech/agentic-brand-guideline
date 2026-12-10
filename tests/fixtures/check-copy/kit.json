@@ -1,0 +1,36 @@
+{
+  "_note": "A sample kit for the copy checker tests. signedOff.key must match the entry (see signKey in shared/utils/facts.ts).",
+  "today": "2026-12-10",
+  "facts": {
+    "names": [
+      { "id": "n1", "official": "Palmal Group", "short": "PG", "wrong": ["Palmal", "Palmall Group", "Palmal Grp"], "note": "", "sign": true }
+    ],
+    "addresses": [
+      { "id": "a1", "label": "Head office", "value": "Palmal Tower, Dhaka 1212", "sign": true },
+      { "id": "a2", "label": "Phone", "value": "+880 2 5505 1234", "sign": true },
+      { "id": "a3", "label": "Website", "value": "palmalgroup.com", "sign": true },
+      { "id": "a4", "label": "Email", "value": "hello@palmalgroup.com", "sign": true }
+    ],
+    "prices": [
+      { "id": "p1", "item": "Eid gift box", "price": "BDT 1,250", "conditions": "Online only", "validUntil": "2026-12-31", "sign": true },
+      { "id": "p2", "item": "Winter pack", "price": "BDT 900", "conditions": "", "validUntil": "2026-11-30", "sign": true },
+      { "id": "p3", "item": "Polo shirt", "price": "BDT 650", "conditions": "", "validUntil": "", "sign": false },
+      { "id": "p4", "item": "Member offer", "price": "20% off", "conditions": "Members only", "validUntil": "", "sign": true }
+    ],
+    "claims": [
+      { "id": "c1", "claim": "One of Bangladesh's largest knitwear exporters", "proof": "EPB 2025", "sign": true },
+      { "id": "c2", "claim": "Making clothes since 1984", "proof": "Trade licence", "sign": true },
+      { "id": "c3", "claim": "Fully solar-powered factories", "proof": "Pending audit", "sign": false }
+    ]
+  },
+  "copyRules": {
+    "bannedWords": [
+      { "phrase": "world-class", "instead": "Show the proof: a number, an award or a client." },
+      { "phrase": "synergy", "instead": "Say who works together and what they make." }
+    ],
+    "approvedLines": ["Made with *care*, worn with pride"],
+    "ctas": [{ "text": "Talk to our team", "use": "Contact" }, { "text": "Shop the collection", "use": "Shop" }],
+    "requiredTerms": [],
+    "lengthLimits": { "headline": 40 }
+  }
+}
